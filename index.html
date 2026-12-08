@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fires and Their Impact on Occupied Units and Tenure Type</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Fires and Their Impact on Occupied Units and Tenure Type</h1>
+    <p class="subtitle">The Tubbs Fire in Santa Rosa, CA (2017) and the Bighorn Fire near Tucson, AZ (2020)</p>
+    <p class="authors">Alejandro Duque &amp; Matthew Levy</p>
+  </header>
+
+  <main>
+
+    <!-- Introduction -->
+    <section>
+      <h2>Our question</h2>
+      <p>
+        When a large wildfire burns near a city, what happens to the homes around it?
+        We studied two fires. First, we used Landsat 8 satellite images taken before
+        and after each fire to find where vegetation burned. Then we used American
+        Community Survey (ACS) data to see how the number of occupied housing units
+        changed in nearby block groups, and whether those homes shifted between
+        owners and renters (tenure type).
+      </p>
+    </section>
+
+    <!-- Part 1: satellite images -->
+    <section>
+      <h2>1. Where did it burn?</h2>
+      <p>
+        The images below are true-color Landsat 8 images (bands 4, 3 and 2) from
+        before and after each fire.
+      </p>
+
+      <figure>
+        <img src="assets/santa_rosa_true_color.png" alt="Landsat true-color images of Santa Rosa on October 4 and October 11, 2017">
+        <figcaption>Santa Rosa, before (Oct 4, 2017) and after (Oct 11, 2017) the Tubbs Fire.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/tucson_true_color.png" alt="Landsat true-color images of Tucson on May 29 and August 17, 2020">
+        <figcaption>Tucson, before (May 29, 2020) and after (Aug 17, 2020) the Bighorn Fire.</figcaption>
+      </figure>
+
+      <p>
+        To measure burn damage, we calculated the Normalized Burn Ratio (NBR) from
+        the near-infrared and shortwave-infrared bands and subtracted the
+        before and after images (before minus after). The difference is called
+        <strong>&Delta;NBR</strong>. Higher values mean more burned vegetation.
+        Both maps use the same color scale, so they can be compared directly.
+      </p>
+
+      <figure>
+        <img src="assets/santa_rosa_nbr_change.png" alt="Map of NBR change after the Tubbs Fire near Santa Rosa">
+        <figcaption>&Delta;NBR after the Tubbs Fire, clipped to our Santa Rosa study area.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/tucson_nbr_change.png" alt="Map of NBR change after the Bighorn Fire near Tucson">
+        <figcaption>&Delta;NBR after the Bighorn Fire, clipped to our Tucson study area.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Part 2: census chart -->
+    <section>
+      <h2>2. How did occupied units and tenure change?</h2>
+      <p>
+        For each study area, we added up ACS 5-year estimates for all block groups
+        inside it, from three years before each fire through three years after.
+        Every occupied unit is either owner-occupied or renter-occupied, so the
+        owner and renter numbers add up to the total. The renter and owner shares
+        are the study area's total renter-occupied (or owner-occupied) units divided
+        by its total occupied units. The darker bar marks the year of the fire.
+      </p>
+
+      <label for="variable-select">Show:</label>
+      <select id="variable-select">
+        <option value="occ_units">Occupied housing units</option>
+        <option value="owner_occ_units">Owner-occupied units</option>
+        <option value="renter_occ_units">Renter-occupied units</option>
+        <option value="owner_share">Owner share (%)</option>
+        <option value="renter_share">Renter share (%)</option>
+        <option value="tot_pop">Total population</option>
+      </select>
+
+      <div class="charts">
+        <div class="chart-box">
+          <h3>Santa Rosa (Tubbs Fire, 2017)</h3>
+          <div id="chart-santa-rosa" class="chart"></div>
+        </div>
+        <div class="chart-box">
+          <h3>Tucson (Bighorn Fire, 2020)</h3>
+          <div id="chart-tucson" class="chart"></div>
+        </div>
+      </div>
+
+      <p id="chart-message" class="message"></p>
+
+      <p class="note">
+        <strong>About this data:</strong> ACS 5-year estimates are averages over five
+        years of survey responses, so a single year's value also reflects earlier
+        years and has a margin of error. Census block group boundaries were redrawn
+        after the 2020 Census, so the set of block groups inside each study area can
+        change between years. Treat these numbers as trends to look into, not exact
+        counts of people who moved.
+      </p>
+      <p>
+        To see these changes block group by block group, open the interactive
+        year-by-year maps of occupied units, renter share and owner share in the
+        <a href="final-DuqueLevy-merged.html">full notebook report</a>.
+      </p>
+    </section>
+
+    <!-- Downloads and report -->
+    <section>
+      <h2>Data and full report</h2>
+      <ul>
+        <li><a href="assets/census_summary.csv" download>Download the census summary table (CSV)</a></li>
+        <li><a href="final-DuqueLevy-merged.html">Read the full notebook report</a></li>
+      </ul>
+      <p class="note">
+        Sources: USGS Earth Explorer (Landsat 8 Collection 2 Level-2) and the
+        U.S. Census Bureau American Community Survey 5-year estimates.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Final project &middot; Geospatial Data Science in Python</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
