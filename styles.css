@@ -132,6 +132,79 @@ select {
   color: #555;
 }
 
+/* Side-by-side comparison maps */
+.compare {
+  margin: 30px 0;
+}
+
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.compare-controls input[type="range"] {
+  width: 180px;
+}
+
+.compare-maps {
+  display: flex;
+  gap: 15px;
+}
+
+.map-box {
+  flex: 1;
+  min-width: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+.map-title {
+  font-weight: bold;
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+
+.map {
+  height: 420px;
+}
+
+.legend {
+  font-size: 0.75em;
+  margin-top: 8px;
+}
+
+.legend-gradient {
+  height: 12px;
+  border: 1px solid #ccc;
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 1px solid #ccc;
+}
+
 footer {
   text-align: center;
   font-size: 0.85em;
@@ -151,5 +224,13 @@ footer {
 
   .charts {
     flex-direction: column;
+  }
+
+  .compare-maps {
+    flex-direction: column;
+  }
+
+  .map {
+    height: 320px;
   }
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fires and Their Impact on Occupied Units and Tenure Type</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -116,6 +117,77 @@
       </p>
     </section>
 
+    <!-- Part 3: side-by-side comparison maps -->
+    <section>
+      <h2>3. Burn damage next to housing change</h2>
+      <p>
+        Each pair of maps shows the same area. On the left is the burn damage
+        (&Delta;NBR); on the right is a census measure for one year. Drag or zoom
+        either map and the other follows. Hover over (or tap) a block group to see
+        its value. The thin outlines on the burn map are the same block groups, so
+        you can see which neighborhoods burned.
+      </p>
+
+      <div class="compare" id="compare-santa_rosa">
+        <h3>Santa Rosa: Tubbs Fire (2017)</h3>
+        <div class="compare-controls">
+          <label for="santa_rosa-variable">Census map:</label>
+          <select id="santa_rosa-variable">
+            <option value="occ_units">Occupied housing units</option>
+            <option value="renter_share">Renter share</option>
+            <option value="owner_share">Owner share</option>
+          </select>
+          <label for="santa_rosa-year">Year: <span id="santa_rosa-year-label"></span></label>
+          <input type="range" id="santa_rosa-year">
+        </div>
+        <div class="compare-maps">
+          <div class="map-box">
+            <div class="map-title">Burn damage (&Delta;NBR)</div>
+            <div id="santa_rosa-nbr-map" class="map"></div>
+            <div id="santa_rosa-nbr-legend" class="legend"></div>
+          </div>
+          <div class="map-box">
+            <div class="map-title" id="santa_rosa-census-title"></div>
+            <div id="santa_rosa-census-map" class="map"></div>
+            <div id="santa_rosa-census-legend" class="legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare" id="compare-tucson">
+        <h3>Tucson: Bighorn Fire (2020)</h3>
+        <div class="compare-controls">
+          <label for="tucson-variable">Census map:</label>
+          <select id="tucson-variable">
+            <option value="occ_units">Occupied housing units</option>
+            <option value="renter_share">Renter share</option>
+            <option value="owner_share">Owner share</option>
+          </select>
+          <label for="tucson-year">Year: <span id="tucson-year-label"></span></label>
+          <input type="range" id="tucson-year">
+        </div>
+        <div class="compare-maps">
+          <div class="map-box">
+            <div class="map-title">Burn damage (&Delta;NBR)</div>
+            <div id="tucson-nbr-map" class="map"></div>
+            <div id="tucson-nbr-legend" class="legend"></div>
+          </div>
+          <div class="map-box">
+            <div class="map-title" id="tucson-census-title"></div>
+            <div id="tucson-census-map" class="map"></div>
+            <div id="tucson-census-legend" class="legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <p id="compare-message" class="message"></p>
+      <p class="note">
+        Gray block groups had no occupied housing units that year, so they have no
+        renter or owner share. Block groups are drawn with the boundaries used in
+        each year's census data, so their shapes can change after 2020.
+      </p>
+    </section>
+
     <!-- Downloads and report -->
     <section>
       <h2>Data and full report</h2>
@@ -135,6 +207,8 @@
     <p>Final project &middot; Geospatial Data Science in Python</p>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="app.js"></script>
+  <script src="compare.js"></script>
 </body>
 </html>
